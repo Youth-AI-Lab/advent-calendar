@@ -56,6 +56,7 @@ main { max-width: 920px; margin: 0 auto; padding: 18px 14px 40px; }
 import * as pdfjsLib from './assets/pdfjs/pdf.min.mjs';
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('assets/pdfjs/pdf.worker.min.mjs', document.baseURI).href;
 
+const ROOT = document.baseURI; // calendar folder, fixed before the address is cleaned
 const q = new URLSearchParams(location.search);
 const day = String(window.YAL_DAY || q.get('d') || '').replace(/\D/g, '');
 let s = (q.get('s') || '').replace(/[^A-Za-z0-9_-]/g, ''), title = q.get('t') || '';
@@ -69,19 +70,22 @@ if (!s && day) {
   } catch (e) {}
 }
 title = title || 'Ideation sheet';
+// Old links (viewer.html?d=N): show the clean address door/N/ instead
+if (!window.YAL_DAY && day && s && !q.get('s')) { try { history.replaceState(null, '', new URL('door/' + day + '/', ROOT).href); } catch (e) {} }
 const file = 'sheets/YouthAILab_' + s + '.pdf';
 document.getElementById('title').textContent = title;
 document.title = title + ' · Youth AI Lab';
 if (day) document.getElementById('day').textContent = 'Door ' + day;
 else document.getElementById('day').style.display = 'none';
-const dl = document.getElementById('dl'); dl.href = file;
+const dl = document.getElementById('dl'); dl.href = new URL(file, ROOT).href;
+document.querySelector('.back').href = ROOT.replace(/[^/]*$/, '');
 const status = document.getElementById('status'), pages = document.getElementById('pages');
 
 function fail() {
-  status.innerHTML = 'The sheet could not be displayed here.<br><a href="' + file + '" download>Download the PDF</a>';
+  status.innerHTML = 'The sheet could not be displayed here.<br><a href="' + new URL(file, ROOT).href + '" download>Download the PDF</a>';
 }
 if (!s) fail(); else {
-  const task = pdfjsLib.getDocument(new URL(file, document.baseURI).href);
+  const task = pdfjsLib.getDocument(new URL(file, ROOT).href);
   task.onProgress = p => { const b = document.getElementById('prog'); if (b && p.total) b.style.width = Math.round(100 * p.loaded / p.total) + '%'; };
   task.promise.then(async pdf => {
     status.remove();
