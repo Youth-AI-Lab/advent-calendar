@@ -79,7 +79,7 @@ function fail() {
 }
 if (!s) fail(); else {
   const task = pdfjsLib.getDocument(file);
-  task.onProgress = p => { if (p.total) document.getElementById('prog').style.width = Math.round(100 * p.loaded / p.total) + '%'; };
+  task.onProgress = p => { const b = document.getElementById('prog'); if (b && p.total) b.style.width = Math.round(100 * p.loaded / p.total) + '%'; };
   task.promise.then(async pdf => {
     status.remove();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
