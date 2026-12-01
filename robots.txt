@@ -1,2 +1,14 @@
+# Link previews on social networks
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: LinkedInBot
+User-agent: Twitterbot
+User-agent: WhatsApp
+User-agent: Slackbot
+User-agent: Discordbot
+User-agent: TelegramBot
+Allow: /
+
+# Everyone else, including search engines
 User-agent: *
 Disallow: /

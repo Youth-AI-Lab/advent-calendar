@@ -6,9 +6,19 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Waiting for the Holidays with Youth AI Lab</title>
 <meta name="description" content="24 days, 24 resources to explore AI with young people. Open a door every day of December.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Youth AI Lab">
+<meta property="og:url" content="https://youth-ai-lab.github.io/advent-calendar/">
 <meta property="og:title" content="Waiting for the Holidays with Youth AI Lab">
 <meta property="og:description" content="24 days, 24 resources to explore AI with young people. Open a door every day of December.">
-<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image" content="https://youth-ai-lab.github.io/advent-calendar/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Waiting for the Holidays with Youth AI Lab: a snowy Christmas village and a robot with a Santa hat, 24 doors from 1 to 24 December">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Waiting for the Holidays with Youth AI Lab">
+<meta name="twitter:description" content="24 days, 24 resources to explore AI with young people. Open a door every day of December.">
+<meta name="twitter:image" content="https://youth-ai-lab.github.io/advent-calendar/assets/og-image.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -70,8 +80,10 @@ h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; margin: 0; line-height
 .vig img { display: block; width: 100%; height: 100%; clip-path: circle(38.5%); }
 .door.open .vig { position: absolute; inset: 8%; z-index: 1; }
 .door.open .num { left: 6%; top: 6%; transform: none; width: 28%; font-size: clamp(13px, 2vw, 20px); border-width: 2.5px; }
-.door.today-door:not(.open) { animation: glow 1.6s ease-in-out infinite alternate; }
-@keyframes glow { to { box-shadow: 5px 5px 0 var(--ink), 0 0 0 8px rgba(249,199,36,.6); } }
+/* today's door: a white shine sweeps across the gift every 3 seconds */
+.door.today-door:not(.open)::after { content: ''; position: absolute; z-index: 3; top: -20%; bottom: -20%; width: 45%; left: -60%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.95) 45%, rgba(255,255,255,.95) 55%, transparent); transform: skewX(-18deg); animation: shine 3s ease-in-out infinite; }
+@keyframes shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
 
 /* modal */
 .veil { position: fixed; inset: 0; background: rgba(26,26,26,.55); display: none; align-items: center; justify-content: center; z-index: 20; padding: 16px; }
@@ -113,7 +125,7 @@ footer img.strip { display: block; width: 100%; max-width: 1000px; height: auto;
 footer p.disc { font-size: 12.5px; color: #555; margin: 0; max-width: 720px; line-height: 1.5; }
 footer p.lic { font-size: 13px; margin: 16px 0 0; }
 @media (max-width: 720px) { footer .site p, footer .funding { text-align: center; } footer .funding { flex-direction: column; } }
-@media (prefers-reduced-motion: reduce) { .lockart .padlock, .lockart .bot, .lights i, .rover, .rover svg, .door.today-door, .card, .confetti { animation: none !important; } #snow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lockart .padlock, .lockart .bot, .lights i, .rover, .rover svg, .door.today-door, .door.today-door::after, .card, .confetti { animation: none !important; } #snow { display: none; } }
 
 /* bulbs on wire */
 .lights i:nth-child(1) { margin-top: 12.9px; transform: rotate(-8.4deg); transform-origin: 50% 0; }
@@ -208,32 +220,33 @@ footer p.lic { font-size: 13px; margin: 16px 0 0; }
 </footer>
 
 <script>
-const SITE = 'https://www.youth-ai-lab.eu/_files/ugd/';
+// Ideation sheets: compressed copies in sheets/, read in viewer.html (originals on https://www.youth-ai-lab.eu)
+const SHEET = 'sheet';
 // One resource per day. Days 1 to 23: the 22 ideation sheets and the chatbot workshops, mixed. Day 24: the gift.
 const DAYS = [
-  { t: 'AI Lab: Inside the Machine', d: 'Play against AI in fun challenges and discover how it actually works.', v: 'IntroductoryAIGame_PredictiveAI', u: SITE + '0bd956_23cf75ba80ae4c1196eabca6fb24bd0c.pdf' },
-  { t: 'Hand Signs', d: 'Talk to a robot with your hands: who was it trained to understand, and who does it leave out?', v: 'HandSigns', u: SITE + '0bd956_f75c553ab3c1461598389cc9aa692880.pdf' },
-  { t: 'The Stupid Invention', d: 'Design an absurd invention, dress it up with AI, pitch it to a jury and learn to spot what AI makes look real.', v: 'TheStupidInvention', u: SITE + '0bd956_73c3ba9f6bf24ad9b6b553bb174e6e29.pdf' },
-  { t: 'Mbot2 Navigator', d: 'Code a robot that sees: make it stop at a red sign, and find out why its camera gets fooled.', v: 'MbotNavigator', u: SITE + '0bd956_a0a6b78e661b4b7a9f3b2034ab3078f8.pdf' },
-  { t: 'Keep an Eye on AI', d: 'Hunt for AI in your city and decide: is it real AI or just automation?', v: 'KeepEyeAI', u: SITE + '0bd956_2017c9b838c54bcabeda4dcce7a6e53a.pdf' },
-  { t: 'Learning Python', d: 'Write your first Python programs, from a single line to a geometry calculator.', v: 'LearningPython', u: SITE + '0bd956_4a44df12ba7045f58973484fb90fc3d8.pdf' },
-  { t: "Lya's Village", d: 'Save a village from a runaway AI: win the mini-games, beat the robots of its flaws, and stop it.', v: 'LyaVillage', u: SITE + '0bd956_f010caec0023442e8dfeeeb1d95ad4f3.pdf' },
-  { t: 'Firewall', d: 'Program your robot without a screen, dodge the secret rules and race to the village!', v: 'Firewall', u: SITE + '0bd956_630e6ec195144ecb820b7d8d9a289506.pdf' },
-  { t: 'The Bias Bounty Hunt Challenge', d: 'Hunt down the stereotypes hidden in a language model, then write the prompt that disarms them.', v: 'BiasBountyHunt', u: SITE + '0bd956_d4d74b2f1660434989a7401bcafa127f.pdf' },
-  { t: 'Make Cities Great Again', d: 'Equip a robot with senses and discover how to make your city healthier for everyone.', v: 'CitiesGreat', u: SITE + '0bd956_23d9c659c4484ef18fddf2475a09d183.pdf' },
-  { t: 'Website and AI', d: 'Follow a trail of scrolls to finish a website, then see what AI can and cannot repair.', v: 'WebsiteAI', u: SITE + '0bd956_9455ba3665764c3680d62f25c46155d3.pdf' },
+  { t: 'AI Lab: Inside the Machine', d: 'Play against AI in fun challenges and discover how it actually works.', v: 'IntroductoryAIGame_PredictiveAI', u: SHEET },
+  { t: 'Hand Signs', d: 'Talk to a robot with your hands: who was it trained to understand, and who does it leave out?', v: 'HandSigns', u: SHEET },
+  { t: 'The Stupid Invention', d: 'Design an absurd invention, dress it up with AI, pitch it to a jury and learn to spot what AI makes look real.', v: 'TheStupidInvention', u: SHEET },
+  { t: 'Mbot2 Navigator', d: 'Code a robot that sees: make it stop at a red sign, and find out why its camera gets fooled.', v: 'MbotNavigator', u: SHEET },
+  { t: 'Keep an Eye on AI', d: 'Hunt for AI in your city and decide: is it real AI or just automation?', v: 'KeepEyeAI', u: SHEET },
+  { t: 'Learning Python', d: 'Write your first Python programs, from a single line to a geometry calculator.', v: 'LearningPython', u: SHEET },
+  { t: "Lya's Village", d: 'Save a village from a runaway AI: win the mini-games, beat the robots of its flaws, and stop it.', v: 'LyaVillage', u: SHEET },
+  { t: 'Firewall', d: 'Program your robot without a screen, dodge the secret rules and race to the village!', v: 'Firewall', u: SHEET },
+  { t: 'The Bias Bounty Hunt Challenge', d: 'Hunt down the stereotypes hidden in a language model, then write the prompt that disarms them.', v: 'BiasBountyHunt', u: SHEET },
+  { t: 'Make Cities Great Again', d: 'Equip a robot with senses and discover how to make your city healthier for everyone.', v: 'CitiesGreat', u: SHEET },
+  { t: 'Website and AI', d: 'Follow a trail of scrolls to finish a website, then see what AI can and cannot repair.', v: 'WebsiteAI', u: SHEET },
   { t: 'Build your own chatbot', d: 'Six workshops to build a chatbot, choose what it reads, and decide who is in charge.', v: 'chatbot', u: 'https://youth-ai-lab.github.io/yal-workshop/', b: 'Open the workshops' },
-  { t: 'AI Detectives', d: 'Sort the cards, train the machine, and find out who really decides what it learns.', v: 'UAB_AI_Detectives', u: SITE + '0bd956_663d6d1177ed4b7b8bb90dd24857689c.pdf' },
-  { t: 'micro:bit Game Box', d: 'Train a pocket computer to recognise your moves, and turn each gesture into a mini-game.', v: 'microbitgamebox', u: SITE + '0bd956_8ae15da9e93e452489ec713068b98f33.pdf' },
-  { t: 'Illusion is all that matters', d: 'Can a machine really “think”? Read, debate, and design a robot for good.', v: 'Illusions', u: SITE + '0bd956_2937689684204971b13b585933fe18b2.pdf' },
-  { t: 'Bio-inspired Algorithms', d: 'Learn like AI does: trial, error, and rewards, then program a real robot.', v: 'BioInspiredAlgorithms', u: SITE + '0bd956_83da7b18da6244d48884babd9cc389db.pdf' },
-  { t: 'Looks Right… Is It Right?', d: 'Test AI outputs for accuracy, bias, and fairness: can you spot the flaws?', v: 'LooksRight', u: SITE + '0bd956_dd3c542fade845f297818f4f8aa65c8e.pdf' },
-  { t: 'AI and Hacking', d: 'Play the hacker AI or the guardian AI, and find out what each card means in real life.', v: 'AI_Hacking', u: SITE + '0bd956_ffc696ac0acc4fdaae2022d64f1733b9.pdf' },
-  { t: 'Designing an AI with a Robot', d: 'Take on a sustainability challenge and prototype a robot that sees, decides, and acts.', v: 'UAB_RobotAiDesigning', u: SITE + '0bd956_4a9b7cb56ef94e92ab50df5d3bd85be6.pdf' },
-  { t: 'BIAS: Genre matters', d: 'Catch AI making gender assumptions and ask: can two numbers really define who you are?', v: 'BIAIS', u: SITE + '0bd956_90f1f77466574e168d3dc3f9cb04228e.pdf' },
-  { t: 'WikiYouthBot', d: 'Pick a cause you love, hunt down real sources and turn an AI into your own expert chatbot!', v: 'WikiYouthBot', u: SITE + '0bd956_0878cfbbd4824bb19e58b82bb11edf8e.pdf' },
-  { t: "From Data to the Machine's Brain", d: 'Train your first model, watch it fail, then build a neuron with your own hands.', v: 'UAB_MachineBrain', u: SITE + '0bd956_2fbfd8af364f4d93b88f443415f85314.pdf' },
-  { t: 'From Prototype to Test', d: 'Push your AI robot to its limits, log what breaks, then defend your project on demo day.', v: 'PrototypeTest', u: SITE + '0bd956_924be38bfa044dcab8898460ff242efd.pdf' },
+  { t: 'AI Detectives', d: 'Sort the cards, train the machine, and find out who really decides what it learns.', v: 'UAB_AI_Detectives', u: SHEET },
+  { t: 'micro:bit Game Box', d: 'Train a pocket computer to recognise your moves, and turn each gesture into a mini-game.', v: 'microbitgamebox', u: SHEET },
+  { t: 'Illusion is all that matters', d: 'Can a machine really “think”? Read, debate, and design a robot for good.', v: 'Illusions', u: SHEET },
+  { t: 'Bio-inspired Algorithms', d: 'Learn like AI does: trial, error, and rewards, then program a real robot.', v: 'BioInspiredAlgorithms', u: SHEET },
+  { t: 'Looks Right… Is It Right?', d: 'Test AI outputs for accuracy, bias, and fairness: can you spot the flaws?', v: 'LooksRight', u: SHEET },
+  { t: 'AI and Hacking', d: 'Play the hacker AI or the guardian AI, and find out what each card means in real life.', v: 'AI_Hacking', u: SHEET },
+  { t: 'Designing an AI with a Robot', d: 'Take on a sustainability challenge and prototype a robot that sees, decides, and acts.', v: 'UAB_RobotAiDesigning', u: SHEET },
+  { t: 'BIAS: Genre matters', d: 'Catch AI making gender assumptions and ask: can two numbers really define who you are?', v: 'BIAIS', u: SHEET },
+  { t: 'WikiYouthBot', d: 'Pick a cause you love, hunt down real sources and turn an AI into your own expert chatbot!', v: 'WikiYouthBot', u: SHEET },
+  { t: "From Data to the Machine's Brain", d: 'Train your first model, watch it fail, then build a neuron with your own hands.', v: 'UAB_MachineBrain', u: SHEET },
+  { t: 'From Prototype to Test', d: 'Push your AI robot to its limits, log what breaks, then defend your project on demo day.', v: 'PrototypeTest', u: SHEET },
   { t: 'Your gift: the AI Christmas Quiz', d: 'Travel back to the early days of AI, spot the fake photos and tell real inventions from AI ones. Twenty questions to test your AI instincts, just for fun.', v: 'gift', u: 'quiz.html', b: 'Play the quiz' }
 ];
 // Position of each door on the grid (mixed-up order)
@@ -307,7 +320,10 @@ function showCard(day) {
   const img = document.getElementById('cardImg'); img.src = imgSrc(r.v); img.alt = r.t;
   document.getElementById('cardTitle').textContent = r.t;
   document.getElementById('cardText').textContent = r.d;
-  const btn = document.getElementById('cardBtn'); btn.style.display = ''; btn.href = r.u; btn.textContent = r.b || 'Download the sheet';
+  const btn = document.getElementById('cardBtn'); btn.style.display = '';
+  if (r.u === SHEET) { btn.href = 'viewer.html?d=' + day; btn.removeAttribute('target'); }
+  else { btn.href = r.u; btn.target = '_blank'; }
+  btn.textContent = r.b || 'Open the sheet';
   document.getElementById('cardSmall').textContent = day < 24 ? 'Come back tomorrow for door ' + (day + 1) + '.' : 'Merry Christmas from the Youth AI Lab team!';
   veil.classList.add('on'); fitCard(); document.getElementById('closeBtn').focus();
 }
