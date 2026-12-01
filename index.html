@@ -321,7 +321,7 @@ function showCard(day) {
   document.getElementById('cardTitle').textContent = r.t;
   document.getElementById('cardText').textContent = r.d;
   const btn = document.getElementById('cardBtn'); btn.style.display = '';
-  if (r.u === SHEET) { btn.href = 'viewer.html?d=' + day; btn.removeAttribute('target'); }
+  if (r.u === SHEET) { btn.href = 'door/' + day + '/'; btn.removeAttribute('target'); }
   else { btn.href = r.u; btn.target = '_blank'; }
   btn.textContent = r.b || 'Open the sheet';
   document.getElementById('cardSmall').textContent = day < 24 ? 'Come back tomorrow for door ' + (day + 1) + '.' : 'Merry Christmas from the Youth AI Lab team!';

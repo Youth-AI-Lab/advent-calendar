@@ -51,10 +51,10 @@ main { max-width: 920px; margin: 0 auto; padding: 18px 14px 40px; }
 
 <script type="module">
 import * as pdfjsLib from './assets/pdfjs/pdf.min.mjs';
-pdfjsLib.GlobalWorkerOptions.workerSrc = './assets/pdfjs/pdf.worker.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('assets/pdfjs/pdf.worker.min.mjs', document.baseURI).href;
 
 const q = new URLSearchParams(location.search);
-const day = (q.get('d') || '').replace(/\D/g, '');
+const day = String(window.YAL_DAY || q.get('d') || '').replace(/\D/g, '');
 let s = (q.get('s') || '').replace(/[^A-Za-z0-9_-]/g, ''), title = q.get('t') || '';
 // Short links (viewer.html?d=5): sheet and title are read from the calendar's list of days in index.html
 if (!s && day) {
@@ -78,7 +78,7 @@ function fail() {
   status.innerHTML = 'The sheet could not be displayed here.<br><a href="' + file + '" download>Download the PDF</a>';
 }
 if (!s) fail(); else {
-  const task = pdfjsLib.getDocument(file);
+  const task = pdfjsLib.getDocument(new URL(file, document.baseURI).href);
   task.onProgress = p => { const b = document.getElementById('prog'); if (b && p.total) b.style.width = Math.round(100 * p.loaded / p.total) + '%'; };
   task.promise.then(async pdf => {
     status.remove();

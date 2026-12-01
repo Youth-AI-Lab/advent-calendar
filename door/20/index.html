@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<base href="../../">
 <title>Door 20 · BIAS: Genre matters · Youth AI Lab</title>
 <meta name="description" content="Catch AI making gender assumptions and ask: can two numbers really define who you are?">
 <meta property="og:type" content="website">
@@ -15,11 +14,95 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0; url=../../viewer.html?d=20">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<script>location.replace('../../viewer.html?d=20');</script>
+<script>window.YAL_DAY = 20;</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #1a1a1a; --yellow: #f9c724; --pink: #fa89d2; --blue: #38b6ff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Assistant, system-ui, sans-serif; color: var(--ink); background: linear-gradient(#a9dcff, #d6efff) fixed; min-height: 100vh; }
+.bar { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 3px solid var(--ink); }
+.bar .in { max-width: 920px; margin: 0 auto; padding: 10px 14px; display: flex; align-items: center; gap: 12px; }
+.back { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border: 2.5px solid var(--ink); border-radius: 12px; background: #fff; box-shadow: 3px 3px 0 var(--ink); color: var(--ink); text-decoration: none; }
+.back svg { width: 22px; height: 22px; }
+.ttl { flex: 1; min-width: 0; }
+.ttl .day { display: inline-block; font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; background: var(--yellow); border: 2px solid var(--ink); border-radius: 99px; padding: 1px 10px; }
+.ttl h1 { margin: 2px 0 0; font-size: 19px; line-height: 1.15; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dl { flex: none; display: inline-flex; align-items: center; gap: 8px; background: var(--pink); color: var(--ink); text-decoration: none; font-weight: 800; font-size: 16px; border: 2.5px solid var(--ink); border-radius: 99px; padding: 8px 16px; box-shadow: 3px 3px 0 var(--ink); }
+.dl svg { width: 18px; height: 18px; }
+@media (max-width: 560px) { .dl span { display: none; } .dl { padding: 9px 11px; } .ttl h1 { font-size: 17px; } }
+main { max-width: 920px; margin: 0 auto; padding: 18px 14px 40px; }
+.page { position: relative; max-width: 760px; background: #fff; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 var(--ink); margin: 0 auto 22px; overflow: hidden; }
+.page canvas { display: block; width: 100%; height: 100%; }
+.status { text-align: center; font-weight: 700; font-size: 18px; padding: 40px 10px; }
+.status .bar2 { width: 220px; height: 14px; margin: 14px auto 0; border: 2.5px solid var(--ink); border-radius: 99px; background: #fff; overflow: hidden; }
+.status .bar2 i { display: block; height: 100%; width: 0; background: var(--yellow); transition: width .2s; }
+.status a { color: var(--ink); }
+</style>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:40px">
-<p><a href="../../viewer.html?d=20">Open door 20: BIAS: Genre matters</a></p>
+<body>
+<div class="bar"><div class="in">
+  <a class="back" href="./" aria-label="Back to the calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div class="ttl"><span class="day" id="day"></span><h1 id="title">Ideation sheet</h1></div>
+  <a class="dl" id="dl" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download</span></a>
+</div></div>
+<main id="pages"><div class="status" id="status">Opening the sheet…<div class="bar2"><i id="prog"></i></div></div></main>
+
+<script type="module">
+import * as pdfjsLib from './assets/pdfjs/pdf.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('assets/pdfjs/pdf.worker.min.mjs', document.baseURI).href;
+
+const q = new URLSearchParams(location.search);
+const day = String(window.YAL_DAY || q.get('d') || '').replace(/\D/g, '');
+let s = (q.get('s') || '').replace(/[^A-Za-z0-9_-]/g, ''), title = q.get('t') || '';
+// Short links (viewer.html?d=5): sheet and title are read from the calendar's list of days in index.html
+if (!s && day) {
+  try {
+    const src = await (await fetch('./')).text();
+    const days = [...src.matchAll(/\{ t: (['"])(.*?)\1, d: (['"])(.*?)\3, v: '([^']+)', u: ([^,}]+?)(?:, b: '[^']+')? \}/g)];
+    const r = days[+day - 1];
+    if (r && r[6].trim() === 'SHEET') { s = r[5]; title = r[2].replace(/\\'/g, "'"); }
+  } catch (e) {}
+}
+title = title || 'Ideation sheet';
+const file = 'sheets/YouthAILab_' + s + '.pdf';
+document.getElementById('title').textContent = title;
+document.title = title + ' · Youth AI Lab';
+if (day) document.getElementById('day').textContent = 'Door ' + day;
+else document.getElementById('day').style.display = 'none';
+const dl = document.getElementById('dl'); dl.href = file;
+const status = document.getElementById('status'), pages = document.getElementById('pages');
+
+function fail() {
+  status.innerHTML = 'The sheet could not be displayed here.<br><a href="' + file + '" download>Download the PDF</a>';
+}
+if (!s) fail(); else {
+  const task = pdfjsLib.getDocument(new URL(file, document.baseURI).href);
+  task.onProgress = p => { const b = document.getElementById('prog'); if (b && p.total) b.style.width = Math.round(100 * p.loaded / p.total) + '%'; };
+  task.promise.then(async pdf => {
+    status.remove();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); draw(e.target); } }), { rootMargin: '600px 0px' });
+    async function draw(box) {
+      const page = await pdf.getPage(+box.dataset.n);
+      const w = box.clientWidth;
+      const vp = page.getViewport({ scale: w / page.getViewport({ scale: 1 }).width * dpr });
+      const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+      box.appendChild(c);
+      await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    }
+    const first = await pdf.getPage(1), v1 = first.getViewport({ scale: 1 });
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const box = document.createElement('div'); box.className = 'page'; box.dataset.n = n;
+      box.style.aspectRatio = v1.width + ' / ' + v1.height;
+      pages.appendChild(box); io.observe(box);
+    }
+  }).catch(fail);
+}
+</script>
 </body>
 </html>
